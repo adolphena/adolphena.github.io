@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一元机场 · 账号信息</title>
+  <title>一元机场 · 账号与配置</title>
   <style>
-    /* 干净、现代的基础样式，聚焦内容 */
     * {
       margin: 0;
       padding: 0;
@@ -25,7 +24,7 @@
     }
 
     .card {
-      max-width: 720px;
+      max-width: 680px;
       width: 100%;
       background: #ffffff;
       border-radius: 24px;
@@ -154,7 +153,7 @@
       margin-top: 0.75rem;
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 520px) {
       .credential-grid {
         grid-template-columns: 1fr;
         gap: 1rem;
@@ -239,16 +238,6 @@
       background: #bfdbfe;
     }
 
-    .footer-note {
-      margin-top: 2rem;
-      font-size: 0.8rem;
-      color: #94a3b8;
-      text-align: center;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 1.25rem;
-    }
-
-    /* 账号/密码区域小图标 */
     .badge {
       display: inline-block;
       background: #e6f0ff;
@@ -260,18 +249,81 @@
       margin-left: 0.5rem;
       vertical-align: middle;
     }
+
+    /* 教程/提示卡片 */
+    .tutorial-card {
+      background: #f0f7ff;
+      border-left: 4px solid #3b82f6;
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid #cbd5e1;
+      border-left-width: 6px;
+      border-left-color: #3b82f6;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .tutorial-title {
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #1e3a8a;
+    }
+
+    .tutorial-desc {
+      color: #334155;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tutorial-link {
+      color: #1e40af;
+      font-weight: 500;
+      text-decoration: none;
+      background: rgba(59, 130, 246, 0.1);
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      border-bottom: 1px dashed #93c5fd;
+      transition: background 0.2s;
+    }
+
+    .tutorial-link:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-bottom-style: solid;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.25rem;
+    }
+
+    /* 通用小图标 */
+    .inline-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>
       ⚡ 一元机场
-      <span>官网</span>
+      <span>信息</span>
     </h1>
 
-    <!-- 官网链接区域 -->
+    <!-- 官网链接 -->
     <div class="section">
-      <div class="section-title">官方网站 & 控制台</div>
+      <div class="section-title">官方网站</div>
       <ul class="link-list">
         <li class="link-item">
           <span class="link-label">🌐 主站</span>
@@ -282,15 +334,6 @@
             </a>
           </div>
         </li>
-        <li class="link-item">
-          <span class="link-label">📊 用户面板 / 仪表盘</span>
-          <div class="link-url">
-            <span class="icon">📌</span>
-            <a href="https://cloud.xn--4gq62f52gdss.asia/#/dashboard" target="_blank" rel="noopener noreferrer">
-              https://cloud.xn--4gq62f52gdss.asia/#/dashboard
-            </a>
-          </div>
-        </li>
       </ul>
     </div>
 
@@ -298,7 +341,7 @@
     <div class="section">
       <div class="section-title">登录凭据</div>
       <div class="credential-grid">
-        <!-- 账号卡片 -->
+        <!-- 账号 -->
         <div class="credential-card">
           <div class="credential-label">
             <span>👤 账号</span>
@@ -310,7 +353,7 @@
           </div>
         </div>
 
-        <!-- 密码卡片 -->
+        <!-- 密码 -->
         <div class="credential-card">
           <div class="credential-label">
             <span>🔑 密码</span>
@@ -324,6 +367,23 @@
       </div>
     </div>
 
+    <!-- Clash 教程 / 提示 -->
+    <div class="section">
+      <div class="section-title">Clash 配置</div>
+      <div class="tutorial-card">
+        <div class="tutorial-title">
+          <span class="inline-icon">📘</span> 使用教程
+        </div>
+        <div class="tutorial-desc">
+          <span>请参考</span>
+          <a href="https://xn--4gq62f52gdss.asia/" target="_blank" rel="noopener noreferrer" class="tutorial-link">
+            一元机场使用教程
+          </a>
+          <span>（官网内提供 Clash 订阅链接与配置说明）</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 底部提示 -->
     <div class="footer-note">
       ⚠️ 请妥善保管账号信息 · 仅用于个人配置
@@ -332,12 +392,10 @@
 
   <script>
     (function() {
-      // 平滑复制功能，并给出轻提示 (不依赖外部库)
       function copyTextToClipboard(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           return navigator.clipboard.writeText(text);
         } else {
-          // 降级方案 (兼容老旧浏览器)
           return new Promise((resolve, reject) => {
             try {
               const textarea = document.createElement('textarea');
@@ -356,7 +414,6 @@
         }
       }
 
-      // 为所有复制按钮绑定事件
       const copyButtons = document.querySelectorAll('.copy-btn');
       copyButtons.forEach(btn => {
         btn.addEventListener('click', async (e) => {
@@ -369,7 +426,6 @@
 
           try {
             await copyTextToClipboard(textToCopy);
-            // 复制成功反馈：临时改变按钮文字
             const originalText = btn.innerText;
             btn.innerText = '✅ 已复制';
             btn.style.color = '#16a34a';
@@ -381,7 +437,6 @@
             }, 1500);
           } catch (err) {
             console.warn('复制失败:', err);
-            // 备用提示：alert 或修改按钮 (此处稍作提示)
             btn.innerText = '❌ 手动复制';
             btn.style.color = '#b91c1c';
             btn.style.background = '#fee2e2';
@@ -393,8 +448,6 @@
           }
         });
       });
-
-      // 另外可以为链接增加轻微的外部提示（无需额外功能）
     })();
   </script>
 </body>
